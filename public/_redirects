@@ -1,0 +1,15 @@
+# Old Hugo URLs -> their Astro equivalents (301).
+/about-hugo          /about       301
+/about-hugo/         /about       301
+/about-us            /about       301
+/about-us/           /about       301
+/posts/page/*        /posts       301
+/tags/*              /posts       301
+/tags                /posts       301
+/categories/*        /posts       301
+/categories          /posts       301
+/series/*            /posts       301
+/series              /posts       301
+/authors/*           /about       301
+/authors             /about       301
+/posts/index.xml     /index.xml   301

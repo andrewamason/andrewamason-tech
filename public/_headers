@@ -1,0 +1,22 @@
+# Cloudflare Workers static-asset headers.
+#
+# CSP: 'unsafe-inline' in style-src covers Astro's scoped <style> blocks.
+# script-src stays 'self': Astro emits every <script> as an external
+# /_astro/*.js file (vite.build.assetsInlineLimit in astro.config.mjs); the
+# JSON-LD block is data, not script, so CSP doesn't apply to it.
+# Cloudflare Web Analytics is allowed in case it's switched on for the zone.
+
+/*
+  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: DENY
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: geolocation=(), camera=(), microphone=(), payment=(), usb=(), browsing-topics=()
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; img-src 'self' data: https:; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable

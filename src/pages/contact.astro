@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { PERSON } from '../config';
+---
+
+<Base title="Contact" description="How to reach Andrew Amason.">
+  <article class="prose">
+    <h1 class="page-title">Contact</h1>
+
+    <p>The best ways to reach me:</p>
+    <ul>
+      <li><strong>Email</strong> — <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a></li>
+      <li><strong>LinkedIn</strong> — <a href="https://www.linkedin.com/in/andrewamason/">linkedin.com/in/andrewamason</a></li>
+      <li><strong>GitHub</strong> — <a href="https://github.com/andrewamason">github.com/andrewamason</a></li>
+    </ul>
+
+    <p>For full work history, see my <a href={PERSON.resume}>résumé</a>.</p>
+  </article>
+</Base>

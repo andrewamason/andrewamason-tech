@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Projects" description="Things Andrew Amason is working on or has published.">
+  <article class="prose">
+    <h1 class="page-title">Projects</h1>
+
+    <p>A small collection of things I'm working on or have published. More to come.</p>
+
+    <h2>HomeLab — <em>Grimlock</em> &amp; <em>CyberTron</em></h2>
+    <p>
+      A serious home lab built around a Synology DS918+ NAS and an ASUS RS720 Unraid server, hosting dozens of
+      self-hosted services behind internal and external reverse proxies with split-scope DNS. Plex, Immich, Home
+      Assistant, Gitea, Komodo, and a long list of others — all containerized, version-controlled, and deployed via
+      webhooks.
+    </p>
+    <p>Full breakdown in the <a href="/posts/homelab-fun">HomeLab post</a>.</p>
+
+    <h2>andrewamason.tech</h2>
+    <p>
+      This site — built with <a href="https://astro.build/">Astro</a> and served from Cloudflare Workers. Source on
+      <a href="https://github.com/andrewamason/andrewamason-tech">GitHub</a>.
+    </p>
+  </article>
+</Base>
