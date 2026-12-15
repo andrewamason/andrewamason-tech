@@ -171,3 +171,23 @@ kbd {
   background: var(--color-surface);
   color: var(--color-muted);
 }
+
+/* Print: just the page content (the résumé prints cleanly to PDF). */
+@media print {
+  .site-header,
+  .site-footer,
+  .skip-link {
+    display: none;
+  }
+  body {
+    font-size: 10.5pt;
+    line-height: 1.45;
+  }
+  main {
+    padding-top: 0;
+  }
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+}

@@ -31,7 +31,9 @@ export const PERSON = {
     'Networking, DNS, and reverse proxy design',
     'Containers, automation, and self-hosting',
   ],
-  resume: 'https://resume.andrewamason.tech',
+  email: 'andrew@andrewamason.tech',
+  /** the on-site résumé (the old resume.andrewamason.tech redirects here) */
+  resume: '/resume',
 } as const;
 
 export type SocialIcon = 'github' | 'linkedin' | 'facebook' | 'x' | 'rss';
