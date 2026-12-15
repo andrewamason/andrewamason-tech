@@ -118,7 +118,7 @@ kbd {
   margin: 0 0 var(--space-8);
 }
 
-/* Long-form copy (about page, blog posts) */
+/* Long-form copy (about page) */
 .prose h2 {
   font-size: 1.5rem;
   margin: var(--space-10) 0 var(--space-3);

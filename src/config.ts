@@ -1,6 +1,6 @@
 /**
  * Single source of truth for the facts about Andrew used across the site,
- * the RSS feed, structured data (JSON-LD) and /llms.txt. Change them here,
+ * structured data (JSON-LD) and /llms.txt. Change them here,
  * not in the pages.
  */
 
@@ -37,13 +37,12 @@ export const PERSON = {
   resume: '/resume',
 } as const;
 
-export type SocialIcon = 'github' | 'linkedin' | 'facebook' | 'x' | 'rss';
+export type SocialIcon = 'github' | 'linkedin' | 'facebook' | 'x';
 
-/** Home page icons, footer, and JSON-LD `sameAs` (RSS excluded there). */
+/** Home page icons, footer, and JSON-LD `sameAs`. */
 export const SOCIAL: { label: string; icon: SocialIcon; href: string }[] = [
   { label: 'GitHub', icon: 'github', href: 'https://github.com/andrewamason' },
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/andrewamason/' },
   { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/andrewamason/' },
   { label: 'X (Twitter)', icon: 'x', href: 'https://x.com/andrewamason' },
-  { label: 'RSS feed', icon: 'rss', href: '/index.xml' },
 ];

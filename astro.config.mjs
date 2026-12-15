@@ -9,7 +9,7 @@ const SITE_URL = 'https://andrewamason.tech';
 export default defineConfig({
   site: SITE_URL,
   // Clean, extensionless URLs. The Hugo site used trailing slashes
-  // (/about/, /posts/homelab-fun/); Cloudflare's asset handling 307s those to
+  // (/about/, /resume/); Cloudflare's asset handling 307s those to
   // the slash-less form, so old links and search results keep working.
   trailingSlash: 'never',
   build: {
