@@ -3,6 +3,7 @@
  * pages add a BlogPosting.
  */
 import { SITE, PERSON, SOCIAL } from '../config';
+import { EDUCATION } from '../data/resume';
 
 const PERSON_ID = `${SITE.url}/#person`;
 
@@ -14,8 +15,10 @@ export function personSchema() {
     url: SITE.url,
     image: `${SITE.url}${SITE.avatar}`,
     jobTitle: PERSON.jobTitle,
+    worksFor: { '@type': 'Organization', name: PERSON.employer.name, url: PERSON.employer.url },
+    alumniOf: [...new Set(EDUCATION.map((e) => e.school))].map((name) => ({ '@type': 'CollegeOrUniversity', name })),
     knowsAbout: PERSON.knowsAbout,
-    sameAs: [...SOCIAL.filter((s) => s.icon !== 'rss').map((s) => s.href), PERSON.resume],
+    sameAs: SOCIAL.filter((s) => s.icon !== 'rss').map((s) => s.href),
   };
 }
 

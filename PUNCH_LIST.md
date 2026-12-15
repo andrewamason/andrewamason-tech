@@ -7,16 +7,19 @@
 
 ## Cutover from GitHub Pages
 
-1. Cloudflare → Workers & Pages → Create → Import a repository →
-   `andrewamason-tech`. Build `npm run build`, deploy `npx wrangler deploy`.
-2. Check the `*.workers.dev` URL (it's `noindex` until it's on the real host).
-3. Worker → Settings → Domains & Routes → add **andrewamason.tech** and
-   **www.andrewamason.tech** as custom domains. (The zone must be on
-   Cloudflare; this replaces the GitHub Pages A/CNAME records.)
-4. GitHub → repo Settings → Pages → remove the custom domain and turn Pages
-   off. The Hugo deploy workflow is already deleted on this branch.
-5. Spot-check: `/`, `/about/` → `/about`, `/posts/homelab-fun/`, `/index.xml`,
-   `www.` → apex, and the response headers.
+- [x] Worker deployed; `andrewamason.tech` attached as a custom domain.
+- [x] GitHub Pages turned off for this repo.
+- [x] Résumé rolled in at `/resume`.
+- [x] `www` and `resume` attached as custom domains; the Worker 301s
+      `www.` → apex and `resume.` → `/resume`.
+- [ ] Archive the `resume` repo. (GitHub's API refuses to turn its Pages off,
+      but nothing points at it any more.)
+- [x] Homelab Technitium zone updated (apex → Cloudflare, `www`/`resume` →
+      CNAME to the apex) with `scripts/technitium-cutover.sh`; rerun it if
+      Cloudflare's apex addresses change.
+- [ ] Connect the repo for automatic deploys (Workers → andrewamason-tech →
+      Settings → Build → Connect; build `npm run build`, deploy
+      `npx wrangler deploy`).
 
 ## Optional
 

@@ -8,5 +8,5 @@ export interface NavLink {
 export const NAV: NavLink[] = [
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/posts' },
-  { label: 'Résumé', href: 'https://resume.andrewamason.tech', external: true },
+  { label: 'Résumé', href: '/resume' },
 ];

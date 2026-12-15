@@ -3,6 +3,7 @@
  * binding); this only exists to:
  *   - 301 www.andrewamason.tech -> andrewamason.tech (the canonical host,
  *     as on the old GitHub Pages site)
+ *   - 301 resume.andrewamason.tech (the old Jekyll résumé site) -> /resume
  *   - tag every non-production host (*.workers.dev previews) noindex
  */
 
@@ -21,6 +22,10 @@ export default {
     if (url.hostname === `www.${PROD_HOST}`) {
       url.hostname = PROD_HOST;
       return Response.redirect(url.toString(), 301);
+    }
+
+    if (url.hostname === `resume.${PROD_HOST}`) {
+      return Response.redirect(`https://${PROD_HOST}/resume`, 301);
     }
 
     const res = await env.ASSETS.fetch(request);

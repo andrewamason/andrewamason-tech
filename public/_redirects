@@ -18,5 +18,5 @@
 /contact/            /about                            301
 /projects            /about                            301
 /projects/           /about                            301
-/experience          https://resume.andrewamason.tech  301
-/experience/         https://resume.andrewamason.tech  301
+/experience          /resume                           301
+/experience/         /resume                           301

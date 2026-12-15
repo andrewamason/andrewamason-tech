@@ -11,7 +11,7 @@ export const SITE = {
   /** canonical domain (the old GitHub Pages site served the apex) */
   url: 'https://andrewamason.tech',
   description:
-    'Andrew Amason — Senior Manager of IT Infrastructure. Notes on infrastructure, leadership, and homelab projects.',
+    'Andrew Amason — Manager, IT Infrastructure at Citrin Cooperman. Notes on infrastructure, leadership, and homelab projects.',
   locale: 'en_US',
   /** first year in the footer copyright */
   since: 2024,
@@ -21,9 +21,10 @@ export const SITE = {
 
 export const PERSON = {
   name: 'Andrew Amason',
-  jobTitle: 'Senior Manager, IT Infrastructure',
+  jobTitle: 'Manager, IT Infrastructure',
+  employer: { name: 'Citrin Cooperman', url: 'https://www.citrincooperman.com/' },
   /** the two lines under the name on the home page */
-  tagline: ['Senior Manager, IT Infrastructure', 'Systems · Automation · Homelab'],
+  tagline: ['Manager, IT Infrastructure · Citrin Cooperman', 'Systems · Automation · Homelab'],
   knowsAbout: [
     'Infrastructure strategy and team leadership',
     'Server, virtualization, and storage platforms',
@@ -31,7 +32,9 @@ export const PERSON = {
     'Networking, DNS, and reverse proxy design',
     'Containers, automation, and self-hosting',
   ],
-  resume: 'https://resume.andrewamason.tech',
+  email: 'andrew@andrewamason.tech',
+  /** the on-site résumé (the old resume.andrewamason.tech redirects here) */
+  resume: '/resume',
 } as const;
 
 export type SocialIcon = 'github' | 'linkedin' | 'facebook' | 'x' | 'rss';

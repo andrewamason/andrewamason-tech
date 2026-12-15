@@ -5,6 +5,7 @@
 import type { APIRoute } from 'astro';
 import { SITE, PERSON, SOCIAL } from '../config';
 import { getPosts, postPath } from '../lib/posts';
+import { EXPERIENCE, EDUCATION } from '../data/resume';
 
 const u = (path: string) => `${SITE.url}${path}`;
 
@@ -13,15 +14,16 @@ export const GET: APIRoute = async () => {
   const lines = [
     `# ${PERSON.name}`,
     '',
-    `> ${PERSON.jobTitle}. More than a decade building, running, and improving enterprise`,
+    `> ${PERSON.jobTitle} at ${PERSON.employer.name}. More than a decade building, running, and improving enterprise`,
     '> server environments; writes about infrastructure and homelab / self-hosting.',
     '',
-    `- Résumé: ${PERSON.resume}`,
+    `- Résumé: ${u(PERSON.resume)}`,
     ...SOCIAL.filter((s) => s.icon !== 'rss').map((s) => `- ${s.label}: ${s.href}`),
     '',
     '## Pages',
     '',
     `- [About](${u('/about')}): background and areas of focus.`,
+    `- [Résumé](${u('/resume')}): experience, projects, skills, recognition, education.`,
     `- [Blog](${u('/posts')}): posts ([RSS](${u('/index.xml')})).`,
     '',
     '## Posts',
@@ -31,6 +33,14 @@ export const GET: APIRoute = async () => {
     '## Areas of focus',
     '',
     ...PERSON.knowsAbout.map((a) => `- ${a}`),
+    '',
+    '## Experience',
+    '',
+    ...EXPERIENCE.map((j) => `- ${j.position}, ${j.company} (${j.dates})`),
+    '',
+    '## Education',
+    '',
+    ...EDUCATION.map((e) => `- ${e.degree}, ${e.school} (${e.dates})`),
     '',
   ];
   return new Response(lines.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

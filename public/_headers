@@ -5,9 +5,12 @@
 # /_astro/*.js file (vite.build.assetsInlineLimit in astro.config.mjs); the
 # JSON-LD block is data, not script, so CSP doesn't apply to it.
 # Cloudflare Web Analytics is allowed in case it's switched on for the zone.
+#
+# HSTS deliberately omits includeSubDomains/preload: other hosts live under
+# andrewamason.tech (resume.*, homelab names), and preload is hard to undo.
 
 /*
-  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload
+  Strict-Transport-Security: max-age=63072000
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
