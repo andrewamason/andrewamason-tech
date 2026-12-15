@@ -1,12 +1,25 @@
 ---
+import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { SITE, PERSON } from '../config';
+import { PERSON, SOCIAL } from '../config';
+import avatar from '../assets/avatar.jpg';
+
+const linkedin = SOCIAL.find((s) => s.icon === 'linkedin')!;
 ---
 
 <Base>
   <section class="hero">
-    <img class="avatar" src={SITE.avatar} alt={`Photo of ${PERSON.name}`} width="200" height="200" />
+    <Picture
+      class="avatar"
+      src={avatar}
+      formats={['avif', 'webp']}
+      widths={[200, 400]}
+      sizes="200px"
+      alt={`Photo of ${PERSON.name}`}
+      loading="eager"
+      fetchpriority="high"
+    />
     <h1>{PERSON.name}</h1>
     <p class="tagline">
       {PERSON.tagline.map((line, i) => (
@@ -16,6 +29,11 @@ import { SITE, PERSON } from '../config';
         </>
       ))}
     </p>
+    <p class="summary">{PERSON.summary}</p>
+    <div class="actions">
+      <a class="button button--primary" href={PERSON.resume}>View résumé</a>
+      <a class="button" href={linkedin.href} rel="me noopener">Connect on LinkedIn</a>
+    </div>
     <SocialLinks size={28} class="hero__social" />
   </section>
 </Base>
@@ -28,7 +46,7 @@ import { SITE, PERSON } from '../config';
     text-align: center;
     padding: var(--space-10) 0 var(--space-8);
   }
-  .avatar {
+  .hero :global(.avatar) {
     width: 200px;
     height: 200px;
     border-radius: 50%;
@@ -45,6 +63,17 @@ import { SITE, PERSON } from '../config';
     color: var(--color-muted);
     margin: 0 0 var(--space-6);
     line-height: 1.6;
+  }
+  .summary {
+    max-width: 36rem;
+    margin: 0 0 var(--space-6);
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-8);
   }
   .hero :global(.hero__social) {
     justify-content: center;

@@ -1,7 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
 import PrintButton from '../components/PrintButton.astro';
-import { PERSON, SOCIAL } from '../config';
+import EmailLink from '../components/EmailLink.astro';
+import { PERSON, SOCIAL, SITE } from '../config';
 import {
   RESUME_HEADER,
   EXPERIENCE,
@@ -24,13 +25,16 @@ const profiles = SOCIAL.filter((s) => s.icon === 'github' || s.icon === 'linkedi
         <h1 class="page-title">{PERSON.name}</h1>
         <p class="resume__title">{RESUME_HEADER.title}</p>
         <p class="resume__contact">
-          <a href={`mailto:${PERSON.email}`}>{PERSON.email}</a>
+          <EmailLink />
           {profiles.map((p) => <> · <a href={p.href}>{p.href.replace(/^https:\/\/(www\.)?/, '').replace(/\/$/, '')}</a></>)}
           {RESUME_HEADER.contactExtras.map((line) => <> · {line}</>)}
           <span class="print-only"> · andrewamason.tech/resume</span>
         </p>
       </div>
-      <PrintButton />
+      <div class="resume__actions">
+        <a class="button" href={SITE.resumePdf} download>Download PDF</a>
+        <PrintButton />
+      </div>
     </header>
 
     <p class="resume__intro">{RESUME_HEADER.intro}</p>
@@ -142,6 +146,11 @@ const profiles = SOCIAL.filter((s) => s.icon === 'github' || s.icon === 'linkedi
     align-items: flex-start;
     gap: var(--space-4);
   }
+  .resume__actions {
+    flex: none;
+    display: flex;
+    gap: var(--space-2);
+  }
   .resume__title {
     font-family: var(--font-mono);
     color: var(--color-muted);
@@ -217,6 +226,9 @@ const profiles = SOCIAL.filter((s) => s.icon === 'github' || s.icon === 'linkedi
   }
 
   @media (max-width: 40rem) {
+    .resume__header {
+      flex-direction: column;
+    }
     .item__head {
       flex-direction: column;
       gap: 0;
@@ -227,7 +239,8 @@ const profiles = SOCIAL.filter((s) => s.icon === 'github' || s.icon === 'linkedi
     .print-only {
       display: inline;
     }
-    .no-print {
+    .no-print,
+    .resume__actions {
       display: none;
     }
     section {

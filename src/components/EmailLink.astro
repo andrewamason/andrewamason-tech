@@ -1,0 +1,18 @@
+---
+/**
+ * Email address that isn't in the HTML as plain text, so address scrapers
+ * miss it. The page shows "user [at] domain" until the script swaps in a
+ * real mailto: link (it also runs before printing and the PDF export).
+ */
+import { PERSON } from '../config';
+const [user, domain] = PERSON.email.split('@');
+---
+<a class="email-link" data-user={user} data-domain={domain}>{user} [at] {domain}</a>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('a.email-link').forEach((a) => {
+    const addr = `${a.dataset.user}@${a.dataset.domain}`;
+    a.href = `mailto:${addr}`;
+    a.textContent = addr;
+  });
+</script>

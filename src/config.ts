@@ -11,18 +11,25 @@ export const SITE = {
   /** canonical domain (the old GitHub Pages site served the apex) */
   url: 'https://andrewamason.tech',
   description:
-    'Andrew Amason — Manager, IT Infrastructure at Citrin Cooperman. Notes on infrastructure, leadership, and homelab projects.',
+    'Andrew Amason — Manager, IT Infrastructure at Citrin Cooperman. More than a decade running enterprise servers, virtualization, storage, and hybrid cloud.',
   locale: 'en_US',
   /** first year in the footer copyright */
   since: 2024,
   repo: 'https://github.com/andrewamason/andrewamason-tech',
   avatar: '/images/avatar.jpg',
+  /** 1200×630 link-preview image; regenerate with `npm run assets` */
+  ogImage: '/images/og-card.png',
+  /** PDF of /resume; regenerate with `npm run assets` */
+  resumePdf: '/andrew-amason-resume.pdf',
 } as const;
 
 export const PERSON = {
   name: 'Andrew Amason',
   jobTitle: 'Manager, IT Infrastructure',
   employer: { name: 'Citrin Cooperman', url: 'https://www.citrincooperman.com/' },
+  /** a short introduction on the home page */
+  summary:
+    'I lead IT infrastructure at Citrin Cooperman: hybrid cloud, virtualization, identity, and the platforms that keep a growing firm running. More than a decade of building and running enterprise server environments, plus a homelab where new tools get tested first.',
   /** the two lines under the name on the home page */
   tagline: ['Manager, IT Infrastructure · Citrin Cooperman', 'Systems · Automation · Homelab'],
   knowsAbout: [
@@ -37,12 +44,10 @@ export const PERSON = {
   resume: '/resume',
 } as const;
 
-export type SocialIcon = 'github' | 'linkedin' | 'facebook' | 'x';
+export type SocialIcon = 'github' | 'linkedin';
 
 /** Home page icons, footer, and JSON-LD `sameAs`. */
 export const SOCIAL: { label: string; icon: SocialIcon; href: string }[] = [
   { label: 'GitHub', icon: 'github', href: 'https://github.com/andrewamason' },
   { label: 'LinkedIn', icon: 'linkedin', href: 'https://www.linkedin.com/in/andrewamason/' },
-  { label: 'Facebook', icon: 'facebook', href: 'https://www.facebook.com/andrewamason/' },
-  { label: 'X (Twitter)', icon: 'x', href: 'https://x.com/andrewamason' },
 ];
