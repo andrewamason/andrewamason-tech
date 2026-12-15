@@ -68,6 +68,14 @@ const jsonld = graph(personSchema(), websiteSchema(), ...schema);
     <link rel="preload" href="/fonts/inter-400-latin.woff2" as="font" type="font/woff2" crossorigin />
 
     <script type="application/ld+json" is:inline set:html={jsonld} />
+    {import.meta.env.PROD && (
+      <script
+        is:inline
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: SITE.analyticsToken })}
+      ></script>
+    )}
   </head>
   <body>
     <a href="#main" class="skip-link">Skip to content</a>

@@ -21,6 +21,12 @@ export const SITE = {
   ogImage: '/images/og-card.png',
   /** PDF of /resume; regenerate with `npm run assets` */
   resumePdf: '/andrew-amason-resume.pdf',
+  /**
+   * Cloudflare Web Analytics site tag (public; it ships in every page).
+   * Workers-served pages don't get the beacon auto-injected, so Base.astro
+   * adds it (production builds only, not `npm run dev`).
+   */
+  analyticsToken: '36b04a8ddebd4de58f68391eb8a69f0c',
 } as const;
 
 export const PERSON = {
