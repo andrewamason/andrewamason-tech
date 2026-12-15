@@ -10,12 +10,13 @@
 - [x] Worker deployed; `andrewamason.tech` attached as a custom domain.
 - [x] GitHub Pages turned off for this repo.
 - [x] Résumé rolled in at `/resume`.
-- [ ] Delete the old DNS records for `www` and `resume` (Cloudflare → DNS),
-      then add both to `routes` in `wrangler.jsonc` and `npm run deploy`. The
-      Worker already redirects `www.` → apex and `resume.` → `/resume`.
-- [ ] Turn off GitHub Pages for the `resume` repo (and archive it).
-- [ ] Update the homelab Technitium zone for `andrewamason.tech` (it still
-      points the apex at GitHub Pages and `resume` at 172.24.3.12).
+- [x] `www` and `resume` attached as custom domains; the Worker 301s
+      `www.` → apex and `resume.` → `/resume`.
+- [ ] Archive the `resume` repo. (GitHub's API refuses to turn its Pages off,
+      but nothing points at it any more.)
+- [ ] Update the homelab Technitium zone:
+      `TECHNITIUM_TOKEN=… ./scripts/technitium-cutover.sh [server-url …]`
+      (apex → Cloudflare, `www`/`resume` → CNAME to the apex).
 - [ ] Connect the repo for automatic deploys (Workers → andrewamason-tech →
       Settings → Build → Connect; build `npm run build`, deploy
       `npx wrangler deploy`).

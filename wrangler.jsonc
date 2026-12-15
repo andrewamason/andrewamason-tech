@@ -14,10 +14,12 @@
   // run_worker_first: true so every request reaches the Worker. Without it
   // Cloudflare answers matched asset paths at the edge, and www.* / preview
   // hosts would serve pages without the redirect or the noindex header.
-  // Production hosts. Custom domains create and own their DNS records; www is
-  // 301'd to the apex by src/worker.ts.
+  // Production hosts. Custom domains create and own their DNS records.
+  // src/worker.ts 301s www.* to the apex and resume.* to /resume.
   "routes": [
-    { "pattern": "andrewamason.tech", "custom_domain": true }
+    { "pattern": "andrewamason.tech", "custom_domain": true },
+    { "pattern": "www.andrewamason.tech", "custom_domain": true },
+    { "pattern": "resume.andrewamason.tech", "custom_domain": true }
   ],
 
   "assets": {

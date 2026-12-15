@@ -19,7 +19,7 @@ interface Props {
 }
 
 const { title, description = SITE.description, path, type = 'website', noindex = false, schema = [] } = Astro.props;
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Senior Manager, IT Infrastructure`;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} — Manager, IT Infrastructure`;
 
 // build.format:'file' makes Astro.url.pathname end in ".html" at build time;
 // Cloudflare serves and links these as clean, extensionless URLs.

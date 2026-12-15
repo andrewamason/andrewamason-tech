@@ -5,9 +5,9 @@
  */
 
 export const RESUME_HEADER = {
-  title: 'Sr Manager IT Infrastructure | Technology Leader',
+  title: 'Manager, IT Infrastructure | Technology Leader',
   intro:
-    'As a seasoned IT Infrastructure leader with over a decade of experience, I have a proven track record in designing, implementing, and managing complex systems across diverse industries. Currently serving as the Senior Manager of IT Infrastructure at CareCentrix Inc., I oversee a team of highly skilled and diverse server engineers, drive large-scale projects, and manage vendor relationships to ensure seamless IT operations. My expertise encompasses Microsoft products, the VMware technology stack, Linux/Unix operating systems, datacenter architecture, storage technologies, and corporate cloud infrastructure. I am committed to leveraging my technical acumen and leadership skills to drive innovation and operational excellence in IT infrastructure.',
+    'As a seasoned IT Infrastructure leader with over a decade of experience, I have a proven track record in designing, implementing, and managing complex systems across diverse industries. I’m currently Manager of IT Infrastructure at Citrin Cooperman; before that, as Senior Manager of IT Infrastructure at CareCentrix, I led a team of highly skilled and diverse server engineers, drove large-scale projects, and managed vendor relationships to ensure seamless IT operations. My expertise encompasses Microsoft products, the VMware technology stack, Linux/Unix operating systems, datacenter architecture, storage technologies, and corporate cloud infrastructure. I am committed to leveraging my technical acumen and leadership skills to drive innovation and operational excellence in IT infrastructure.',
   /**
    * Extra contact lines for the header, e.g. a phone number or mailing
    * address. The old résumé published both; they're left off here.
@@ -26,12 +26,20 @@ export interface Job {
 
 export const EXPERIENCE: Job[] = [
   {
+    company: 'Citrin Cooperman',
+    position: 'Manager, IT Infrastructure',
+    location: 'Remote',
+    dates: '2025 – Present',
+    summary:
+      "Lead IT infrastructure operations for one of the largest U.S. accounting and advisory firms, spanning AWS, Microsoft 365 / Azure, and VMware environments — hybrid cloud architecture, virtualization, identity (Entra ID / M365), endpoint, and core infrastructure services. Drive infrastructure integration during the firm's growth and M&A cycle, onboarding acquired firms into Citrin Cooperman's identity, network, and cloud environments.",
+  },
+  {
     company: 'CareCentrix Inc',
     position: 'Sr Manager IT Infrastructure',
     location: 'Remote',
-    dates: 'Oct 2024 – Present',
+    dates: 'Oct 2024 – 2025',
     summary:
-      'Reporting to the VP of IT Infrastructure, responsible for providing oversight, guidance and direction to the Windows Engineering team, as well as assisting the VP with large departmental projects, vendor relationships, and stakeholder management. Windows Engineering team responsibilities include but are not limited to:',
+      'Reporting to the VP of IT Infrastructure, provided oversight, guidance and direction to the Windows Engineering team, and assisted the VP with large departmental projects, vendor relationships, and stakeholder management. The team’s responsibilities included:',
     bullets: [
       'Microsoft Cloud Products',
       'Windows Server & Active Directory',

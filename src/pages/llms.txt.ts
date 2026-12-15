@@ -14,7 +14,7 @@ export const GET: APIRoute = async () => {
   const lines = [
     `# ${PERSON.name}`,
     '',
-    `> ${PERSON.jobTitle}. More than a decade building, running, and improving enterprise`,
+    `> ${PERSON.jobTitle} at ${PERSON.employer.name}. More than a decade building, running, and improving enterprise`,
     '> server environments; writes about infrastructure and homelab / self-hosting.',
     '',
     `- Résumé: ${u(PERSON.resume)}`,
