@@ -7,7 +7,7 @@
 export const RESUME_HEADER = {
   title: 'Manager, IT Infrastructure | Technology Leader',
   intro:
-    'As a seasoned IT Infrastructure leader with over a decade of experience, I have a proven track record in designing, implementing, and managing complex systems across diverse industries. I’m currently Manager of IT Infrastructure at Citrin Cooperman; before that, as Senior Manager of IT Infrastructure at CareCentrix, I led a team of highly skilled and diverse server engineers, drove large-scale projects, and managed vendor relationships to ensure seamless IT operations. My expertise encompasses Microsoft products, the VMware technology stack, Linux/Unix operating systems, datacenter architecture, storage technologies, and corporate cloud infrastructure. I am committed to leveraging my technical acumen and leadership skills to drive innovation and operational excellence in IT infrastructure.',
+    'Infrastructure leader with more than a decade of hands-on and management experience across Windows Server, VMware, storage, datacenter and hybrid cloud (AWS and Azure). I lead IT infrastructure at Citrin Cooperman, bringing acquired firms onto its identity, network and cloud platforms as the firm grows. Before that I ran the Windows Engineering team at CareCentrix — Microsoft 365, Active Directory, VMware, storage, DR/BC and the vendors behind them — after years as a systems engineer keeping a hospital’s server estate, backups and disaster-recovery plan running. I build teams and platforms that stay dependable while the business changes around them.',
   /**
    * Extra contact lines for the header, e.g. a phone number or mailing
    * address. The old résumé published both; they're left off here.

@@ -23,4 +23,5 @@
 - [ ] Add the `claude.yml` / `claude-code-review.yml` workflows from the
       other sites (needs the `CLAUDE_CODE_OAUTH_TOKEN` repo secret, which this
       repo doesn't have yet).
-- [ ] Turn on Cloudflare Web Analytics for the zone (the CSP already allows it).
+- [x] Cloudflare Web Analytics on. The beacon is added in `Base.astro`
+      (Workers-served pages don't get it auto-injected).

@@ -31,6 +31,18 @@ npx wrangler dev   # serve dist/ through the Worker (redirects, headers)
 | Design tokens + base styles | `src/styles/global.css`, fonts in `src/styles/fonts.css` |
 | JSON-LD (Person, WebSite) | `src/lib/schema.ts` |
 
+## Share card and résumé PDF
+
+`public/images/og-card.png` (the link-preview image) and
+`public/andrew-amason-resume.pdf` are rendered with local Chrome and
+committed. After changing the résumé, your title or the photo, run:
+
+```sh
+npm run assets
+```
+
+and commit both files. The card's layout is `scripts/og-card.html`.
+
 ## Deploy (Cloudflare Workers)
 
 - Worker `andrewamason-tech` in the **Amason Accounts** Cloudflare account
