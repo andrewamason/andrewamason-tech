@@ -11,7 +11,7 @@ export const SITE = {
   /** canonical domain (the old GitHub Pages site served the apex) */
   url: 'https://andrewamason.tech',
   description:
-    'Andrew Amason — IT Infrastructure Manager. Cloud, Microsoft 365, VMware, and a fairly serious homelab.',
+    'Andrew Amason — Senior Manager of IT Infrastructure. Notes on infrastructure, leadership, and homelab projects.',
   locale: 'en_US',
   /** first year in the footer copyright */
   since: 2024,
@@ -21,23 +21,16 @@ export const SITE = {
 
 export const PERSON = {
   name: 'Andrew Amason',
-  jobTitle: 'IT Infrastructure Manager',
+  jobTitle: 'Senior Manager, IT Infrastructure',
   /** the two lines under the name on the home page */
-  tagline: ['IT Infrastructure Manager', 'Cloud · M365 · VMware'],
-  employer: { name: 'Citrin Cooperman', url: 'https://www.citrincooperman.com/' },
-  alumniOf: 'Georgia Southern University',
+  tagline: ['Senior Manager, IT Infrastructure', 'Systems · Automation · Homelab'],
   knowsAbout: [
-    'IT infrastructure',
-    'Amazon Web Services',
-    'Microsoft Azure',
-    'Microsoft 365',
-    'Entra ID',
-    'VMware',
-    'Hybrid cloud',
-    'M&A IT integration',
-    'Homelab and self-hosting',
+    'Infrastructure strategy and team leadership',
+    'Server, virtualization, and storage platforms',
+    'Microsoft 365 and identity',
+    'Networking, DNS, and reverse proxy design',
+    'Containers, automation, and self-hosting',
   ],
-  email: 'andrew@andrewamason.tech',
   resume: 'https://resume.andrewamason.tech',
 } as const;
 

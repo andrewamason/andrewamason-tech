@@ -1,5 +1,4 @@
-/** Header navigation. Projects and Contact exist but stay out of the menu
- *  (as on the Hugo site) — uncomment to show them. */
+/** Header navigation. */
 export interface NavLink {
   label: string;
   href: string;
@@ -9,7 +8,5 @@ export interface NavLink {
 export const NAV: NavLink[] = [
   { label: 'About', href: '/about' },
   { label: 'Blog', href: '/posts' },
-  // { label: 'Projects', href: '/projects' },
-  { label: 'Experience', href: 'https://resume.andrewamason.tech', external: true },
-  // { label: 'Contact', href: '/contact' },
+  { label: 'Résumé', href: 'https://resume.andrewamason.tech', external: true },
 ];

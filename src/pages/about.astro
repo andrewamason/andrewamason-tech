@@ -1,41 +1,40 @@
 ---
 import Base from '../layouts/Base.astro';
+import { PERSON } from '../config';
 ---
 
-<Base title="About" description="About Andrew Amason — IT Infrastructure Manager, technologist, and homelab enthusiast.">
+<Base title="About" description="About Andrew Amason">
   <article class="prose">
     <h1 class="page-title">About</h1>
 
-    <p>Hey — I'm Andrew.</p>
-
     <p>
-      I'm an IT Infrastructure Manager at <a href="https://www.citrincooperman.com/">Citrin Cooperman</a>, one of the
-      largest accounting and advisory firms in the U.S. My team runs the cloud and on-prem systems that keep the firm
-      productive every day — the quiet, predictable, often invisible work of making sure infrastructure just works.
+      I'm Andrew Amason, a Senior Manager of IT Infrastructure who has spent more than a decade building, running, and
+      improving enterprise server environments.
     </p>
 
+    <h2>Background</h2>
     <p>
-      My day-to-day spans AWS, Microsoft 365 and Azure, and VMware. The through-line, regardless of stack, is the same:
-      build infrastructure that engineers and end users don't have to think about. I care about uptime, cost discipline,
-      security posture, and operational maturity over chasing the newest tool on the block.
+      My career started in hands-on systems engineering. I interned with The Home Depot's Virtual Desktop Infrastructure
+      team, then spent several years as a Systems Engineer and Senior Systems Engineer at Memorial Health University
+      Medical Center, providing Tier 3 support across the server estate and serving as Office 365 administrator. Today I
+      lead infrastructure teams and focus on reliable, secure, and well-documented systems.
     </p>
 
+    <h2>Areas of Focus</h2>
+    <ul>
+      {PERSON.knowsAbout.map((area) => <li>{area}</li>)}
+    </ul>
+
+    <h2>Outside of Work</h2>
     <p>
-      Before Citrin Cooperman, I spent 6.5 years at <a href="https://www.carecentrix.com/">CareCentrix</a>, growing
-      through senior engineering and infrastructure leadership roles supporting a national healthcare platform. That
-      experience — combined with an MBA from Georgia Southern University — shaped how I think about IT as a business
-      function: every architecture decision is a cost, risk, and reliability decision wrapped together.
+      I run a homelab where I test new tools before they ever reach production — you can read about it on the
+      <a href="/posts">blog</a>.
     </p>
 
+    <h2>Get in Touch</h2>
     <p>
-      When I'm off the clock, I run a fairly serious <a href="/posts/homelab-fun">homelab</a> — a Synology NAS, an Unraid
-      server, and dozens of self-hosted services I tinker with constantly. I'll be writing more about it here.
-    </p>
-
-    <p>
-      If you want to talk shop — cloud migrations, hybrid infrastructure, M&amp;A-driven IT integration, or self-hosting —
-      find me on <a href="https://www.linkedin.com/in/andrewamason/">LinkedIn</a> or
-      <a href="https://github.com/andrewamason">GitHub</a>.
+      The best way to reach me is on <a href="https://www.linkedin.com/in/andrewamason/">LinkedIn</a>. My full work
+      history is on my <a href={PERSON.resume}>résumé</a>.
     </p>
   </article>
 </Base>

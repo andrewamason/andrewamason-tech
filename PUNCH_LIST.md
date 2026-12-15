@@ -1,14 +1,7 @@
 # Punch list
 
-## Content to fill in
+## Content
 
-- [ ] `src/data/experience.ts` — team size: "Manage a team of **[X]** engineers".
-- [ ] `src/data/experience.ts` — CareCentrix title: "**[Most Recent CareCentrix Title]**".
-      (`/llms.txt` skips roles whose title is still a `[placeholder]`.)
-- [ ] `src/config.ts` — tagline/job title now reads **IT Infrastructure Manager**;
-      the old site said **Sr Manager - IT Infrastructure**. Confirm which is right.
-- [ ] Decide whether Projects / Contact go in the menu (`src/data/nav.ts`) —
-      they were hidden on the Hugo site too.
 - [ ] Homelab post (Mar 2025): refresh for what's changed since — Homarr vs
       Heimdall, authentik / Wazuh out of testing? — and set `updated:`.
 

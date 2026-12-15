@@ -23,9 +23,8 @@ npx wrangler dev   # serve dist/ through the Worker (redirects, headers)
 
 | What | Where |
 |---|---|
-| Name, tagline, employer, socials, email | `src/config.ts` (single source of truth) |
+| Name, title, tagline, focus areas, socials | `src/config.ts` (single source of truth) |
 | Header menu | `src/data/nav.ts` |
-| Work history (`/experience`) | `src/data/experience.ts` |
 | Blog posts | `src/content/posts/*.md` (schema in `src/content.config.ts`) |
 | Pages | `src/pages/` |
 | Design tokens + base styles | `src/styles/global.css`, fonts in `src/styles/fonts.css` |
@@ -60,7 +59,7 @@ The RSS feed (`/index.xml`, the same URL as the Hugo site), the sitemap and
   Preview hosts are tagged `noindex`.
 - **Manual:** `npm run deploy`.
 - `public/_headers` sets HSTS, a strict CSP (`script-src 'self'`) and caching.
-  `public/_redirects` maps old Hugo URLs (`/about-us`, `/tags/*`, …).
+  `public/_redirects` maps old Hugo URLs (`/about-us`, `/contact`, `/tags/*`, …).
 - Logs: Workers → andrewamason-tech → Observability, or `npm run tail`.
 
 See `PUNCH_LIST.md` for the cutover from GitHub Pages.

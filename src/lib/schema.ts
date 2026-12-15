@@ -14,8 +14,6 @@ export function personSchema() {
     url: SITE.url,
     image: `${SITE.url}${SITE.avatar}`,
     jobTitle: PERSON.jobTitle,
-    worksFor: { '@type': 'Organization', name: PERSON.employer.name, url: PERSON.employer.url },
-    alumniOf: { '@type': 'CollegeOrUniversity', name: PERSON.alumniOf },
     knowsAbout: PERSON.knowsAbout,
     sameAs: [...SOCIAL.filter((s) => s.icon !== 'rss').map((s) => s.href), PERSON.resume],
   };

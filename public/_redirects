@@ -13,3 +13,10 @@
 /authors/*           /about       301
 /authors             /about       301
 /posts/index.xml     /index.xml   301
+# Pages removed in the site cleanup (the Hugo About page aliased /contact).
+/contact             /about                            301
+/contact/            /about                            301
+/projects            /about                            301
+/projects/           /about                            301
+/experience          https://resume.andrewamason.tech  301
+/experience/         https://resume.andrewamason.tech  301
