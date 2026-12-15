@@ -4,31 +4,24 @@
  */
 import type { APIRoute } from 'astro';
 import { SITE, PERSON, SOCIAL } from '../config';
-import { getPosts, postPath } from '../lib/posts';
 import { EXPERIENCE, EDUCATION } from '../data/resume';
 
 const u = (path: string) => `${SITE.url}${path}`;
 
 export const GET: APIRoute = async () => {
-  const posts = await getPosts();
   const lines = [
     `# ${PERSON.name}`,
     '',
     `> ${PERSON.jobTitle} at ${PERSON.employer.name}. More than a decade building, running, and improving enterprise`,
-    '> server environments; writes about infrastructure and homelab / self-hosting.',
+    '> server environments, plus a homelab for self-hosting.',
     '',
     `- Résumé: ${u(PERSON.resume)}`,
-    ...SOCIAL.filter((s) => s.icon !== 'rss').map((s) => `- ${s.label}: ${s.href}`),
+    ...SOCIAL.map((s) => `- ${s.label}: ${s.href}`),
     '',
     '## Pages',
     '',
     `- [About](${u('/about')}): background and areas of focus.`,
     `- [Résumé](${u('/resume')}): experience, projects, skills, recognition, education.`,
-    `- [Blog](${u('/posts')}): posts ([RSS](${u('/index.xml')})).`,
-    '',
-    '## Posts',
-    '',
-    ...posts.map((p) => `- [${p.data.title}](${u(postPath(p))})${p.data.description ? `: ${p.data.description}` : ''}`),
     '',
     '## Areas of focus',
     '',

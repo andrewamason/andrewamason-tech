@@ -27,28 +27,9 @@ npx wrangler dev   # serve dist/ through the Worker (redirects, headers)
 | Name, title, tagline, focus areas, socials | `src/config.ts` (single source of truth) |
 | Header menu | `src/data/nav.ts` |
 | Résumé (`/resume`) | `src/data/resume.ts` (ported from the old Jekyll résumé site) |
-| Blog posts | `src/content/posts/*.md` (schema in `src/content.config.ts`) |
 | Pages | `src/pages/` |
 | Design tokens + base styles | `src/styles/global.css`, fonts in `src/styles/fonts.css` |
-| JSON-LD (Person, WebSite, BlogPosting) | `src/lib/schema.ts` |
-
-## Writing a post
-
-Add `src/content/posts/<slug>.md` — it's published at `/posts/<slug>`:
-
-```md
----
-title: My new post
-description: One line for the post list, RSS and search results.
-date: 2026-12-14
-# updated: 2027-01-02
-tags: [Homelab]
-# draft: true        # visible in `npm run dev` only
----
-```
-
-The RSS feed (`/index.xml`, the same URL as the Hugo site), the sitemap and
-`/llms.txt` pick it up automatically.
+| JSON-LD (Person, WebSite) | `src/lib/schema.ts` |
 
 ## Deploy (Cloudflare Workers)
 

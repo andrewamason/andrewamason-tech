@@ -3,16 +3,18 @@
 /about-hugo/         /about       301
 /about-us            /about       301
 /about-us/           /about       301
-/posts/page/*        /posts       301
-/tags/*              /posts       301
-/tags                /posts       301
-/categories/*        /posts       301
-/categories          /posts       301
-/series/*            /posts       301
-/series              /posts       301
+/tags/*              /            301
+/tags                /            301
+/categories/*        /            301
+/categories          /            301
+/series/*            /            301
+/series              /            301
 /authors/*           /about       301
 /authors             /about       301
-/posts/index.xml     /index.xml   301
+# The blog was retired (Dec 2026).
+/posts               /                                 301
+/posts/*             /                                 301
+/index.xml           /                                 301
 # Pages removed in the site cleanup (the Hugo About page aliased /contact).
 /contact             /about                            301
 /contact/            /about                            301

@@ -11,8 +11,7 @@ const { size = 24, class: cls } = Astro.props;
         href={s.href}
         aria-label={s.label}
         title={s.label}
-        rel={s.href.startsWith('http') ? 'me noopener' : 'alternate'}
-        type={s.icon === 'rss' ? 'application/rss+xml' : undefined}
+        rel="me noopener"
       >
         <Icon name={s.icon} size={size} />
       </a>

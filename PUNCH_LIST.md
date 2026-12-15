@@ -2,8 +2,8 @@
 
 ## Content
 
-- [ ] Homelab post (Mar 2025): refresh for what's changed since — Homarr vs
-      Heimdall, authentik / Wazuh out of testing? — and set `updated:`.
+- [x] Blog retired (Dec 2026): `/posts*` and the `/index.xml` feed 301 to the
+      home page. The last post is in git history if it's ever wanted back.
 
 ## Cutover from GitHub Pages
 
