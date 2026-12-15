@@ -1,0 +1,129 @@
+---
+import { NAV } from '../data/nav';
+import { SITE } from '../config';
+
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+const isCurrent = (href: string) =>
+  href.startsWith('/') && (href === path || (href !== '/' && path.startsWith(href)));
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a href="/" class="brand">{SITE.brand}</a>
+
+    <input type="checkbox" id="nav-toggle" class="nav-toggle" hidden />
+    <label for="nav-toggle" class="nav-toggle__btn" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </label>
+
+    <nav class="primary-nav" aria-label="Primary">
+      <ul>
+        {NAV.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              rel={item.external ? 'noopener' : undefined}
+              aria-current={isCurrent(item.href) ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const toggle = document.getElementById('nav-toggle') as HTMLInputElement | null;
+  document.querySelectorAll('.primary-nav a').forEach((a) => {
+    a.addEventListener('click', () => {
+      if (toggle) toggle.checked = false;
+    });
+  });
+</script>
+
+<style>
+  .site-header {
+    border-bottom: 1px solid var(--color-hairline);
+    background: var(--color-bg);
+  }
+  .site-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-6);
+    min-height: 4.5rem;
+  }
+  .brand {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 1.125rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .brand:hover {
+    color: var(--color-accent);
+  }
+  .primary-nav ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: var(--space-6);
+  }
+  .primary-nav a {
+    display: block;
+    padding: var(--space-2) 0;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .primary-nav a:hover,
+  .primary-nav a[aria-current='page'] {
+    color: var(--color-accent);
+  }
+
+  .nav-toggle__btn {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 5px;
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0.6rem;
+    margin-right: -0.6rem;
+    cursor: pointer;
+  }
+  .nav-toggle__btn span {
+    display: block;
+    height: 2px;
+    background: var(--color-ink);
+    border-radius: 2px;
+  }
+
+  @media (max-width: 40rem) {
+    .site-header__inner {
+      flex-wrap: wrap;
+    }
+    .nav-toggle__btn {
+      display: flex;
+    }
+    .primary-nav {
+      display: none;
+      flex-basis: 100%;
+      padding-bottom: var(--space-4);
+    }
+    .nav-toggle:checked ~ .primary-nav {
+      display: block;
+    }
+    .primary-nav ul {
+      flex-direction: column;
+      gap: 0;
+    }
+    .primary-nav a {
+      padding: var(--space-3) 0;
+    }
+  }
+</style>

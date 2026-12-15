@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { SITE, PERSON } from '../config';
+---
+
+<Base>
+  <section class="hero">
+    <img class="avatar" src={SITE.avatar} alt={`Photo of ${PERSON.name}`} width="200" height="200" />
+    <h1>{PERSON.name}</h1>
+    <p class="tagline">
+      {PERSON.tagline.map((line, i) => (
+        <>
+          {i > 0 && <br />}
+          {line}
+        </>
+      ))}
+    </p>
+    <SocialLinks size={28} class="hero__social" />
+  </section>
+</Base>
+
+<style>
+  .hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: var(--space-10) 0 var(--space-8);
+  }
+  .avatar {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-hairline);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 6vw, 3rem);
+    margin: var(--space-6) 0 var(--space-2);
+  }
+  .tagline {
+    font-family: var(--font-mono);
+    font-size: 1.0625rem;
+    color: var(--color-muted);
+    margin: 0 0 var(--space-6);
+    line-height: 1.6;
+  }
+  .hero :global(.hero__social) {
+    justify-content: center;
+  }
+</style>

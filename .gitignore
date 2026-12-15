@@ -1,11 +1,24 @@
-# Hugo build output (built and deployed by GitHub Actions)
-/public/
-/resources/_gen/
-/assets/jsconfig.json
-.hugo_build.lock
+# build output
+dist/
+.astro/
 
-# OS / editor files
+# dependencies
+node_modules/
+
+# logs
+npm-debug.log*
+
+# environment
+.env
+.env.*
+
+# OS / editor
 .DS_Store
-Thumbs.db
-.vscode/
+.vscode/*
+!.vscode/extensions.json
 .idea/
+
+# local env / cloudflare
+.dev.vars
+.wrangler/
+*.log

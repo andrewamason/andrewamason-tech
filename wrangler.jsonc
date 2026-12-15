@@ -1,0 +1,33 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "andrewamason-tech",
+  "main": "src/worker.ts",
+  "compatibility_date": "2026-12-01",
+
+  // The site is a fully static Astro build in dist/. A tiny Worker
+  // (src/worker.ts) sits in front only for the www -> apex redirect and to
+  // keep preview hosts out of search indexes; everything else falls straight
+  // through to the static assets.
+  //
+  // run_worker_first: true so every request reaches the Worker. Without it
+  // Cloudflare answers matched asset paths at the edge, and www.* / preview
+  // hosts would serve pages without the redirect or the noindex header.
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": true
+  },
+
+  // Branch previews: https://<branch>-andrewamason-tech.<account>.workers.dev
+  "preview_urls": true,
+  "previews": {
+    "vars": { "ENVIRONMENT": "preview" }
+  },
+
+  "observability": {
+    "enabled": true,
+    "head_sampling_rate": 1
+  }
+}

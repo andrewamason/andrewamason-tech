@@ -1,0 +1,41 @@
+---
+import Icon from './Icon.astro';
+import { SOCIAL } from '../config';
+interface Props { size?: number; class?: string }
+const { size = 24, class: cls } = Astro.props;
+---
+<ul class:list={['social', cls]}>
+  {SOCIAL.map((s) => (
+    <li>
+      <a
+        href={s.href}
+        aria-label={s.label}
+        title={s.label}
+        rel={s.href.startsWith('http') ? 'me noopener' : 'alternate'}
+        type={s.icon === 'rss' ? 'application/rss+xml' : undefined}
+      >
+        <Icon name={s.icon} size={size} />
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .social {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-5);
+  }
+  .social a {
+    display: inline-flex;
+    color: var(--color-muted);
+    transition: color 0.15s;
+  }
+  .social a:hover,
+  .social a:focus-visible {
+    color: var(--color-accent);
+  }
+</style>
