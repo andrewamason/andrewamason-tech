@@ -6,15 +6,23 @@
 #   www.andrewamason.tech     CNAME  -> andrewamason.tech
 #   resume.andrewamason.tech  CNAME  -> andrewamason.tech   (Worker 301s it to /resume)
 #
-# Usage (token from Technitium: Administration -> Sessions -> Create Token):
-#   TECHNITIUM_TOKEN=... ./scripts/technitium-cutover.sh [server-url ...]
-# Default server: http://172.24.3.23:5380. Pass each Technitium server that
-# holds a primary copy of the zone; a secondary updates from its primary.
+# The zone's primary is the Technitium container on Unraid
+# (cybertron.andrewamason.tech); the Synology instance (172.24.3.23) is a
+# secondary and syncs from it. The Unraid container doesn't publish its web
+# API (5380) on the host, so reach it through an SSH tunnel. The API keys are
+# the Homepage widget keys in /mnt/user/docker/homepage/secrets.env on Unraid:
+#
+#   ssh -f -N -L 15380:172.18.0.2:5380 unraid
+#   TECHNITIUM_TOKEN=$(ssh unraid "grep '^HOMEPAGE_VAR_TECHNITIUM_UNRAID_KEY=' \
+#     /mnt/user/docker/homepage/secrets.env | cut -d= -f2-") \
+#     ./scripts/technitium-cutover.sh http://127.0.0.1:15380
+#
+# Rerun it if Cloudflare's addresses for the apex ever change.
 set -euo pipefail
 
 : "${TECHNITIUM_TOKEN:?set TECHNITIUM_TOKEN to a Technitium API token}"
 ZONE="andrewamason.tech"
-SERVERS=("${@:-http://172.24.3.23:5380}")
+SERVERS=("${@:-http://127.0.0.1:15380}")
 
 # The apex must hold addresses (no CNAME at a zone apex). Take whatever
 # Cloudflare currently answers publicly so this stays correct if they change.

@@ -14,9 +14,9 @@
       `www.` → apex and `resume.` → `/resume`.
 - [ ] Archive the `resume` repo. (GitHub's API refuses to turn its Pages off,
       but nothing points at it any more.)
-- [ ] Update the homelab Technitium zone:
-      `TECHNITIUM_TOKEN=… ./scripts/technitium-cutover.sh [server-url …]`
-      (apex → Cloudflare, `www`/`resume` → CNAME to the apex).
+- [x] Homelab Technitium zone updated (apex → Cloudflare, `www`/`resume` →
+      CNAME to the apex) with `scripts/technitium-cutover.sh`; rerun it if
+      Cloudflare's apex addresses change.
 - [ ] Connect the repo for automatic deploys (Workers → andrewamason-tech →
       Settings → Build → Connect; build `npm run build`, deploy
       `npx wrangler deploy`).
