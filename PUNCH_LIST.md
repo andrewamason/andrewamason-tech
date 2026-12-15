@@ -12,14 +12,11 @@
 - [x] Résumé rolled in at `/resume`.
 - [x] `www` and `resume` attached as custom domains; the Worker 301s
       `www.` → apex and `resume.` → `/resume`.
-- [ ] Archive the `resume` repo. (GitHub's API refuses to turn its Pages off,
-      but nothing points at it any more.)
+- [x] `resume` repo archived.
 - [x] Homelab Technitium zone updated (apex → Cloudflare, `www`/`resume` →
       CNAME to the apex) with `scripts/technitium-cutover.sh`; rerun it if
       Cloudflare's apex addresses change.
-- [ ] Connect the repo for automatic deploys (Workers → andrewamason-tech →
-      Settings → Build → Connect; build `npm run build`, deploy
-      `npx wrangler deploy`).
+- [x] Repo connected to Workers Builds: pushes to `main` deploy.
 
 ## Optional
 

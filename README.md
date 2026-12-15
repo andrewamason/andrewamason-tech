@@ -55,9 +55,9 @@ The RSS feed (`/index.xml`, the same URL as the Hugo site), the sitemap and
 - Worker `andrewamason-tech` in the **Amason Accounts** Cloudflare account
   (`account_id` in `wrangler.jsonc`), on the custom domain
   `andrewamason.tech`; also https://andrewamason-tech.andrew-amason.workers.dev.
-- **Connected to Git** (once set up — Workers → andrewamason-tech → Settings
-  → Build → Connect): build `npm run build`, deploy `npx wrangler deploy`.
-  Every push to `main` then deploys.
+- **Connected to Git** (Workers Builds — Workers → andrewamason-tech →
+  Settings → Build): every push to `main` builds and deploys. Builds show as
+  checks on the commit in GitHub.
 - Other branches build as previews at
   `https://<branch>-andrewamason-tech.<account>.workers.dev` (needs
   **Builds for preview branches** on, deploy command `npx wrangler preview`).
@@ -67,4 +67,4 @@ The RSS feed (`/index.xml`, the same URL as the Hugo site), the sitemap and
   `public/_redirects` maps old Hugo URLs (`/about-us`, `/contact`, `/tags/*`, …).
 - Logs: Workers → andrewamason-tech → Observability, or `npm run tail`.
 
-See `PUNCH_LIST.md` for what's left of the cutover from GitHub Pages.
+See `PUNCH_LIST.md` for the cutover history.
